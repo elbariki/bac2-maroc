@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>بوابة الثانية باك آداب وعلوم إنسانية — دروس وامتحانات وطنية</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      --bg-page: #f8fafc;
+      --bg-card: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --border-color: #e2e8f0;
+    }
+    html.dark {
+      --bg-page: #0f172a;
+      --bg-card: #1e293b;
+      --text-main: #f8fafc;
+      --text-muted: #cbd5e1;
+      --border-color: #334155;
+    }
+    body {
+      font-family: 'Noto Sans Arabic', 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      transition: background-color 0.2s, color 0.2s;
+    }
+    .card-surface {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased">
+  <!-- Navbar -->
+  <header class="card-surface sticky top-0 z-30 shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 py-3.5 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-blue-700 text-white flex items-center justify-center font-bold text-sm">2B</div>
+        <div>
+          <h1 class="font-bold text-base sm:text-lg leading-tight">بوابة الثانية باك آداب</h1>
+          <p class="text-xs" style="color: var(--text-muted);">دروس • ملخصات • فروض • امتحانات وطنية</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button id="guideBtn" type="button" class="px-3 py-2 rounded-xl card-surface text-xs sm:text-sm font-medium hover:opacity-80 transition">دليل التعديل على GitHub</button>
+        <button id="themeToggle" type="button" class="px-3 py-2 rounded-xl border text-xs sm:text-sm font-medium flex items-center gap-1.5 hover:opacity-80 transition" style="border-color: var(--border-color);">
+          <i data-lucide="moon" class="w-4 h-4"></i>
+          <span id="themeLabel">الوضع الليلي</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 py-6 space-y-6">
+    <!-- Hero & Search -->
+    <section class="rounded-2xl bg-gradient-to-l from-blue-800 to-teal-700 text-white p-6 sm:p-8 shadow-md">
+      <span class="inline-block text-xs font-semibold px-3 py-1 rounded-full bg-white/20 mb-3">الثانية بكالوريا آداب وعلوم إنسانية — المغرب</span>
+      <h2 class="text-2xl sm:text-3xl font-bold mb-2">كل ما تحتاجه للاستعداد للامتحان الوطني في مكان واحد</h2>
+      <p class="text-sm sm:text-base text-blue-100 mb-5 max-w-2xl">اختر شعبتك أو ابحث مباشرة عن المادة والدرس للوصول السريع إلى الملخصات المركزة والامتحانات الوطنية السابقة مع التصحيح.</p>
+      <div class="flex flex-col sm:flex-row gap-3">
+        <input id="searchInput" type="search" placeholder="ابحث عن مادة أو درس أو مؤلف (مثال: ظاهرة الشعر الحديث، اللص والكلاب، الوضع البشري، الحرب العالمية)..." class="flex-1 px-4 py-3 rounded-xl text-slate-900 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-amber-400" />
+        <select id="branchSelect" class="px-4 py-3 rounded-xl text-slate-900 bg-white text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-amber-400">
+          <option value="all">جميع مواد الآداب والعلوم الإنسانية</option>
+          <option value="adab">مسلك الآداب (معاملات الآداب)</option>
+          <option value="sh">مسلك العلوم الإنسانية</option>
+          <option value="nat">مواد الامتحان الوطني فقط</option>
+        </select>
+      </div>
+    </section>
+
+    <!-- Category Tabs -->
+    <section class="flex flex-wrap items-center justify-between gap-3">
+      <div class="flex flex-wrap gap-2" role="tablist">
+        <button type="button" data-type="all" class="type-btn px-4 py-2 rounded-xl text-sm font-semibold bg-blue-700 text-white transition">الكل</button>
+        <button type="button" data-type="lessons" class="type-btn px-4 py-2 rounded-xl text-sm font-semibold card-surface transition">الدروس والملخصات</button>
+        <button type="button" data-type="exams" class="type-btn px-4 py-2 rounded-xl text-sm font-semibold card-surface transition">الامتحانات الوطنية</button>
+        <button type="button" data-type="quizzes" class="type-btn px-4 py-2 rounded-xl text-sm font-semibold card-surface transition">تمارين وفروض</button>
+      </div>
+      <span id="countBadge" class="text-xs font-semibold px-3 py-1.5 rounded-lg card-surface" style="color: var(--text-muted);">8 مواد متوفرة</span>
+    </section>
+
+    <!-- Subjects Grid -->
+    <section id="subjectsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></section>
+
+    <!-- Countdown / Exam Tip Banner -->
+    <section class="card-surface rounded-2xl p-5 flex flex-wrap items-center justify-between gap-4">
+      <div>
+        <h3 class="font-bold text-base">نصيحة المراجعة للامتحان الوطني</h3>
+        <p class="text-sm mt-1" style="color: var(--text-muted);">ابدأ بفهم المحاور الأساسية لكل مادة، ثم تدرّب على مواضيع الامتحانات الوطنية للسنوات الخمس الأخيرة مع مقارنة إجابتك بعناصر الإجابة الرسمية.</p>
+      </div>
+      <button id="scrollTopBtn" type="button" class="px-4 py-2 rounded-xl bg-teal-700 text-white text-sm font-semibold hover:bg-teal-800 transition">العودة للأعلى</button>
+    </section>
+  </main>
+
+  <footer class="max-w-6xl mx-auto px-4 py-6 text-center text-xs" style="color: var(--text-muted);">
+    بوابة الثانية باك — جاهزة للنشر عبر GitHub Pages
+  </footer>
+
+  <!-- Subject Details Modal -->
+  <div id="subjectModal" class="hidden fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
+    <div class="card-surface rounded-2xl max-w-xl w-full p-6 shadow-xl max-h-[85vh] overflow-y-auto">
+      <div class="flex items-start justify-between gap-3 mb-4">
+        <div>
+          <span id="modalBranch" class="text-xs font-semibold px-2.5 py-1 rounded-md bg-blue-100 text-blue-800">الشعبة</span>
+          <h3 id="modalTitle" class="text-xl font-bold mt-2">اسم المادة</h3>
+        </div>
+        <button id="closeModalBtn" type="button" class="px-2.5 py-1 rounded-lg card-surface text-sm font-bold hover:opacity-80">✕</button>
+      </div>
+      <div id="modalBody" class="space-y-4 text-sm"></div>
+    </div>
+  </div>
+
+  <!-- GitHub Guide Modal -->
+  <div id="guideModal" class="hidden fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
+    <div class="card-surface rounded-2xl max-w-xl w-full p-6 shadow-xl max-h-[85vh] overflow-y-auto space-y-3 text-sm leading-relaxed">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-bold">كيف ترفع ملفاتك وتربطها داخل هذا الموقع؟</h3>
+        <button id="closeGuideBtn" type="button" class="px-2.5 py-1 rounded-lg card-surface font-bold">✕</button>
+      </div>
+      <ol class="list-decimal pr-5 space-y-2" style="color: var(--text-muted);">
+        <li>أنشئ مجلداً باسم <code dir="ltr" class="px-1.5 py-0.5 rounded bg-slate-200 text-slate-900">pdfs</code> بجانب ملف <code dir="ltr" class="px-1.5 py-0.5 rounded bg-slate-200 text-slate-900">index.html</code> في مستودعك على GitHub وارفع فيه دروسك بصيغة PDF.</li>
+        <li>افتح ملف <code dir="ltr" class="px-1.5 py-0.5 rounded bg-slate-200 text-slate-900">index.html</code> وابحث عن <code dir="ltr" class="px-1.5 py-0.5 rounded bg-slate-200 text-slate-900">subjectsData</code>.</li>
+        <li>استبدل قيمة <code dir="ltr" class="px-1.5 py-0.5 rounded bg-slate-200 text-slate-900">url</code> في كل درس برابط الملف مثل <code dir="ltr" class="px-1.5 py-0.5 rounded bg-slate-200 text-slate-900">pdfs/philo-1.pdf</code> أو رابط Google Drive المباشر.</li>
+        <li>احفظ التعديلات (<code dir="ltr">Commit changes</code>) وسيظهر كل شيء مباشرة للزوار.</li>
+      </ol>
+    </div>
+  </div>
+
+  <script>
+    const subjectsData = [
+      {
+        id: 'arabic',
+        title: 'اللغة العربية',
+        branches: ['adab', 'sh', 'nat'],
+        branchLabel: 'مادة وطنية — معامل 4 (آداب) / 3 (علوم إنسانية)',
+        color: 'border-emerald-600',
+        desc: 'النصوص (إحياء النموذج، سؤال الذات، تكسير البنية، تجديد الرؤيا، القصة والمسرحية، المناهج النقدية) والمؤلفات.',
+        items: [
+          { type: 'lessons', title: 'ملخصات المدارس الشعرية الأربع والنثر (القصة والمسرحية)', url: 'pdfs/arabic-nossous.pdf' },
+          { type: 'lessons', title: 'ملخص مؤلف: ظاهرة الشعر الحديث (أحمد المعداوي المجاطي)', url: 'pdfs/arabic-chi3r.pdf' },
+          { type: 'lessons', title: 'ملخص مؤلف: اللص والكلاب (نجيب محفوظ)', url: 'pdfs/arabic-liss.pdf' },
+          { type: 'quizzes', title: 'منهجية تحليل النص الشعري والقصصي والمقالة والمؤلفات', url: 'pdfs/arabic-method.pdf' },
+          { type: 'exams', title: 'امتحانات وطنية مصححة في اللغة العربية (آداب وعلوم إنسانية)', url: 'pdfs/arabic-exams.pdf' }
+        ]
+      },
+      {
+        id: 'philo',
+        title: 'الفلسفة',
+        branches: ['adab', 'sh', 'nat'],
+        branchLabel: 'مادة وطنية — معامل 3 (آداب) / 4 (علوم إنسانية)',
+        color: 'border-blue-600',
+        desc: 'المجزوءات الأربع: الوضع البشري، المعرفة، السياسة، والأخلاق مع مواقف الفلاسفة ومنهجيات الإنشاء الفلسفي.',
+        items: [
+          { type: 'lessons', title: 'مجزوءة الوضع البشري (الشخص، الغير، التاريخ)', url: 'pdfs/philo-wad3.pdf' },
+          { type: 'lessons', title: 'مجزوءة المعرفة (النظرية والتجربة، العلوم الإنسانية، الحقيقة)', url: 'pdfs/philo-ma3rifa.pdf' },
+          { type: 'lessons', title: 'مجزوءة السياسة والأخلاق (الدولة، العنف، الحق والعدالة، الواجب، الحرية)', url: 'pdfs/philo-siyasa-akhlaq.pdf' },
+          { type: 'quizzes', title: 'منهجية تحليل النص الفلسفي والسؤال الإشكالي والقولة', url: 'pdfs/philo-method.pdf' },
+          { type: 'exams', title: 'امتحانات وطنية مصححة في الفلسفة (2019 – 2025)', url: 'pdfs/philo-exams.pdf' }
+        ]
+      },
+      {
+        id: 'hg',
+        title: 'التاريخ والجغرافيا',
+        branches: ['adab', 'sh', 'nat'],
+        branchLabel: 'مادة وطنية — معامل 3 (آداب) / 4 (علوم إنسانية)',
+        color: 'border-amber-600',
+        desc: 'تاريخ العالم والمغرب في القرن 20 (الحربان العالميتان، القطبية، الحماية والاستقلال) والجغرافيا (العولمة والتكتلات).',
+        items: [
+          { type: 'lessons', title: 'ملخصات جميع دروس التاريخ + خطاطة المصطلحات والأحداث', url: 'pdfs/hg-history.pdf' },
+          { type: 'lessons', title: 'ملخصات جميع دروس الجغرافيا (العولمة، التكتلات، النماذج الاقتصادية)', url: 'pdfs/hg-geo.pdf' },
+          { type: 'quizzes', title: 'منهجية كتابة المقالة التاريخية/الجغرافية وإنجاز المبيانات', url: 'pdfs/hg-method.pdf' },
+          { type: 'exams', title: 'امتحانات وطنية مصححة في الاجتماعيات', url: 'pdfs/hg-exams.pdf' }
+        ]
+      },
+      {
+        id: 'english',
+        title: 'اللغة الإنجليزية',
+        branches: ['adab', 'sh', 'nat'],
+        branchLabel: 'مادة وطنية — معامل 4 (آداب) / 3 (علوم إنسانية)',
+        color: 'border-indigo-600',
+        desc: 'الوحدات العشر، القواعد (Tenses, Modals, Phrasal Verbs, Passive, Reported Speech)، والفهم والكتابة (Writing).',
+        items: [
+          { type: 'lessons', title: 'ملخص جميع قواعد الإنجليزية (Grammar & Functions)', url: 'pdfs/eng-grammar.pdf' },
+          { type: 'quizzes', title: 'نماذج جاهزة للتعبير الكتابي (Writing Templates)', url: 'pdfs/eng-writing.pdf' },
+          { type: 'exams', title: 'امتحانات وطنية في الإنجليزية مع التصحيح', url: 'pdfs/eng-exams.pdf' }
+        ]
+      },
+      {
+        id: 'french',
+        title: 'اللغة الفرنسية',
+        branches: ['adab', 'sh'],
+        branchLabel: 'مراقبة مستمرة — معامل 4',
+        color: 'border-rose-600',
+        desc: 'المؤلفات المقررة (Il était une fois un vieux couple heureux، Candide، Le Père Goriot) وProduction écrite.',
+        items: [
+          { type: 'lessons', title: 'ملخص وتحليل رواية Il était une fois un vieux couple heureux', url: 'pdfs/fr-couple.pdf' },
+          { type: 'lessons', title: 'ملخص رواية Candide ورواية Le Père Goriot', url: 'pdfs/fr-romans.pdf' },
+          { type: 'quizzes', title: 'فروض محروسة ومنهجية Production écrite', url: 'pdfs/fr-tests.pdf' }
+        ]
+      },
+      {
+        id: 'islamic',
+        title: 'التربية الإسلامية',
+        branches: ['adab', 'sh'],
+        branchLabel: 'مراقبة مستمرة — معامل 2',
+        color: 'border-teal-600',
+        desc: 'مداخل التزكية والاقتداء والاستجابة والقسط والحكمة، وسورة يس، مع مهارات تحليل الوضعيات التقويمية.',
+        items: [
+          { type: 'lessons', title: 'ملخصات المداخل الخمسة والآيات القرآنية المؤطرة', url: 'pdfs/islamic-lessons.pdf' },
+          { type: 'quizzes', title: 'تمارين وفروض محلولة حول الوضعيات التقويمية', url: 'pdfs/islamic-quizzes.pdf' }
+        ]
+      },
+      {
+        id: 'math',
+        title: 'الرياضيات (شعبة الآداب)',
+        branches: ['adab', 'sh'],
+        branchLabel: 'مراقبة مستمرة — معامل 1',
+        color: 'border-purple-600',
+        desc: 'المتتاليات العددية، النهايات والاشتقاق، دراسة الدوال اللوغاريتمية والأسية المبسطة، وحساب الاحتمالات.',
+        items: [
+          { type: 'lessons', title: 'ملخص قواعد المتتاليات والدوال والاحتمالات للآداب', url: 'pdfs/math-adab.pdf' },
+          { type: 'quizzes', title: 'سلاسل تمارين وفروض محروسة مع الحل', url: 'pdfs/math-adab-tests.pdf' }
+        ]
+      }
+    ];
+
+    let state = { dark: false, branch: 'all', type: 'all', search: '' };
+    try {
+      const saved = localStorage.getItem('bac2_portal_theme');
+      if (saved) state.dark = JSON.parse(saved);
+    } catch (e) {}
+
+    function applyTheme() {
+      document.documentElement.classList.toggle('dark', !!state.dark);
+      document.getElementById('themeLabel').textContent = state.dark ? 'الوضع النهاري' : 'الوضع الليلي';
+    }
+
+    const typeLabels = { lessons: 'درس / ملخص', exams: 'امتحان وطني', quizzes: 'تمرين / منهجية' };
+
+    function renderSubjects() {
+      const q = state.search.trim().toLowerCase();
+      const filtered = subjectsData.filter(s => {
+        const matchBranch = state.branch === 'all' || s.branches.includes(state.branch);
+        const matchType = state.type === 'all' || s.items.some(i => i.type === state.type);
+        const text = (s.title + ' ' + s.desc + ' ' + s.items.map(i => i.title).join(' ')).toLowerCase();
+        return matchBranch && matchType && (!q || text.includes(q));
+      });
+
+      document.getElementById('countBadge').textContent = `${filtered.length} مادة متوفرة`;
+      const grid = document.getElementById('subjectsGrid');
+      if (!filtered.length) {
+        grid.innerHTML = '<div class="col-span-full card-surface rounded-2xl p-8 text-center text-sm">لا توجد مواد مطابقة لبحثك الحالي.</div>';
+        return;
+      }
+
+      grid.innerHTML = filtered.map(s => `
+        <article class="card-surface rounded-2xl p-5 border-r-4 ${s.color} flex flex-col justify-between shadow-sm hover:shadow transition">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <h3 class="text-lg font-bold">${s.title}</h3>
+              <span class="text-xs px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 font-medium">${s.items.length} موارد</span>
+            </div>
+            <p class="text-xs font-semibold text-blue-600 mb-2">${s.branchLabel}</p>
+            <p class="text-sm leading-relaxed mb-4" style="color: var(--text-muted);">${s.desc}</p>
+          </div>
+          <button type="button" data-subject="${s.id}" class="open-subject-btn w-full py-2.5 rounded-xl bg-blue-700 text-white text-sm font-semibold hover:bg-blue-800 transition">فتح الدروس والامتحانات</button>
+        </article>
+      `).join('');
+    }
+
+    function openSubjectModal(id) {
+      const s = subjectsData.find(x => x.id === id);
+      if (!s) return;
+      document.getElementById('modalBranch').textContent = s.branchLabel;
+      document.getElementById('modalTitle').textContent = s.title;
+      const items = state.type === 'all' ? s.items : s.items.filter(i => i.type === state.type);
+      document.getElementById('modalBody').innerHTML = items.map(item => `
+        <div class="p-3.5 rounded-xl border flex flex-wrap items-center justify-between gap-3" style="border-color: var(--border-color);">
+          <div>
+            <span class="text-xs font-bold text-teal-700">${typeLabels[item.type] || 'ملف'}</span>
+            <p class="font-semibold mt-0.5">${item.title}</p>
+          </div>
+          <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="px-3.5 py-1.5 rounded-lg bg-teal-700 text-white text-xs font-semibold hover:bg-teal-800 transition">فتح الملف</a>
+        </div>
+      `).join('') + `<p class="text-xs pt-2" style="color: var(--text-muted);">ملاحظة: عند رفع الموقع على GitHub، تأكد من وجود الملفات داخل مجلد <code dir="ltr">pdfs/</code> أو استبدل الروابط بروابط Google Drive.</p>`;
+      document.getElementById('subjectModal').classList.remove('hidden');
+    }
+
+    // Listeners
+    document.getElementById('searchInput').addEventListener('input', (e) => {
+      state.search = e.target.value;
+      renderSubjects();
+    });
+    document.getElementById('branchSelect').addEventListener('change', (e) => {
+      state.branch = e.target.value;
+      renderSubjects();
+    });
+    document.querySelectorAll('.type-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.type = btn.dataset.type;
+        document.querySelectorAll('.type-btn').forEach(b => {
+          b.className = b.dataset.type === state.type
+            ? 'type-btn px-4 py-2 rounded-xl text-sm font-semibold bg-blue-700 text-white transition'
+            : 'type-btn px-4 py-2 rounded-xl text-sm font-semibold card-surface transition';
+        });
+        renderSubjects();
+      });
+    });
+    document.getElementById('subjectsGrid').addEventListener('click', (e) => {
+      const btn = e.target.closest('.open-subject-btn');
+      if (btn) openSubjectModal(btn.dataset.subject);
+    });
+    document.getElementById('closeModalBtn').addEventListener('click', () => {
+      document.getElementById('subjectModal').classList.add('hidden');
+    });
+    document.getElementById('guideBtn').addEventListener('click', () => {
+      document.getElementById('guideModal').classList.remove('hidden');
+    });
+    document.getElementById('closeGuideBtn').addEventListener('click', () => {
+      document.getElementById('guideModal').classList.add('hidden');
+    });
+    document.getElementById('scrollTopBtn').addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+    document.getElementById('themeToggle').addEventListener('click', () => {
+      state.dark = !state.dark;
+      applyTheme();
+      try { localStorage.setItem('bac2_portal_theme', JSON.stringify(state.dark)); } catch (e) {}
+    });
+
+    applyTheme();
+    renderSubjects();
+    if (window.lucide) window.lucide.createIcons();
+  </script>
+</body>
+</html>
